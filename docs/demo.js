@@ -11,10 +11,10 @@ function chart(rows,xCap,yCap){
 const buckets=new Map(), xmax=Math.max(8,...rows.map(r=>Math.ceil(Math.abs(r[3]))),Math.ceil(xCap))+1,ymax=Math.max(14,...rows.map(r=>Math.ceil(r[4])),Math.ceil(yCap))+1;
 const sx=x=>52+410*x/xmax, sy=y=>246-216*y/ymax;
 for(const r of rows){let k=bucketKey(r);buckets.set(k,(buckets.get(k)||0)+1);}
-let svg='<path d="M52 30V246H462" fill="none" stroke="#9d798d"/>';
-for(let t=1;t<5;t++){const x=52+t*82,y=30+t*43.2;svg+=`<path d="M${x} 30V246M52 ${y}H462" stroke="#3c2b3a" fill="none"/>`;}
-for(const [k,n] of buckets){const [x,y]=k.split(',').map(Number),opacity=Math.min(.97,.30+n*.05),label=`${x}–${x+1} net bps; ${y}–${y+1} gross bps: ${n} fund-days`;svg+=`<rect tabindex="0" role="button" aria-label="${label}" aria-pressed="false" class="tile" data-key="${k}" x="${sx(x)+1}" y="${sy(y+1)+1}" width="${410/xmax-2}" height="${216/ymax-2}" rx="2" fill="#ffac8b" fill-opacity="${opacity}"><title>${label}</title></rect>`;}
-svg+=`<path d="M${sx(xCap)} 30V246M52 ${sy(yCap)}H462" stroke="#ffd2c2" stroke-width="1.4" stroke-dasharray="6 4" pointer-events="none"/><g fill="#e9bed0" font-family="system-ui" font-size="13"><text x="50" y="20">Gross gap (bps), 0 to ${ymax}</text><text x="50" y="272">Absolute net gap (bps), 0 to ${xmax}</text><text x="50" y="292">${buckets.size} occupied tiles · ${rows.length} fund-days</text></g>`;
+let svg='<path d="M52 30V246H462" fill="none" stroke="var(--hairline)"/>';
+for(let t=1;t<5;t++){const x=52+t*82,y=30+t*43.2;svg+=`<path d="M${x} 30V246M52 ${y}H462" stroke="var(--grid)" fill="none"/>`;}
+for(const [k,n] of buckets){const [x,y]=k.split(',').map(Number),opacity=Math.min(.97,.30+n*.05),label=`${x}–${x+1} net bps; ${y}–${y+1} gross bps: ${n} fund-days`;svg+=`<rect tabindex="0" role="button" aria-label="${label}" aria-pressed="false" class="tile" data-key="${k}" x="${sx(x)+1}" y="${sy(y+1)+1}" width="${410/xmax-2}" height="${216/ymax-2}" rx="2" fill="var(--primary)" fill-opacity="${opacity}"><title>${label}</title></rect>`;}
+svg+=`<path d="M${sx(xCap)} 30V246M52 ${sy(yCap)}H462" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="6 4" pointer-events="none"/><g fill="var(--ink)" font-family="system-ui" font-size="13"><text x="50" y="20">Gross gap (bps), 0 to ${ymax}</text><text x="50" y="272">Absolute net gap (bps), 0 to ${xmax}</text><text x="50" y="292">${buckets.size} occupied tiles · ${rows.length} fund-days</text></g>`;
 el('map').innerHTML=svg;
 }
 function evidence(){
@@ -45,6 +45,9 @@ if(reason==='Baseline reset')updates.push(reason);
 else if(last){pv.forEach((x,i)=>{if(x!==last.pv[i])updates.push(`${i<2?'Scope':'Policy'}: ${names[i]} ${format(i,last.pv[i])} → ${format(i,x)}`);});}
 el('change').textContent=updates.join(' · ')||'Baseline: all sleeves through session 240 at caps of 2 net bps, 9 gross bps and 2 stale marks.';
 el('counts').textContent=['In scope','Held','Clear'].map((label,i)=>last&&updates.length?`${label}: ${num(last.now[i])} → ${num(now[i])} (${now[i]===last.now[i]?'unchanged':(now[i]>last.now[i]?'+':'')+(now[i]-last.now[i])} fund-days)`:`${label}: ${num(now[i])} fund-days`).join(' · ')+(now[0]?'':' · Empty scope');
+const reference=stats(model(window.MARKS,[pv[0],pv[1],...base.slice(2)]));
+const diff=now[1]-reference[1];
+el('baseline-comparison').textContent=now[0]?`Same-scope baseline: ${num(reference[1])} → ${num(now[1])} held (${diff>0?'+':''}${num(diff)} fund-days). Baseline caps: 2 net bps, 9 gross bps, 2 stale marks.`:'Same-scope comparison unavailable: no fund-days.';
 last={pv,now};picked=null;chart(rows,pv[2],pv[3]);evidence();
 el('metric-scope').textContent=num(now[0]);el('metric-held').textContent=num(now[1]);el('metric-clear').textContent=num(now[2]);
 el('metric-rate').textContent=now[0]?`${Math.round(now[1]*100/now[0])}% of scope`:'No scope';

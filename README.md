@@ -37,3 +37,9 @@ Regenerate the workbook from `sample.json` with `node build-workbook.mjs <absolu
 | Synthetic data engineering | [Generator](audit.py), seeded mark and stale-event model |
 | Dashboard design | [Browser companion](docs/index.html), binned net-to-gross map and scenario differences |
 | UAT / reconciliation | [Workbook builder tests](build-workbook.mjs), [JS parity tests](verify.cjs) |
+
+## Dashboard redesign
+
+The exposure map pairs with a same-fund-day policy comparison. A sleeve filter changes the sample, while changed net, gross or stale-mark caps change the release policy.
+
+[Open the updated dashboard](https://rydham-ops-dec18.vercel.app/fund-nav-tolerance-budget/) · [Design notes](docs/design-notes.md)
