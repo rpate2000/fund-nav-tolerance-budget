@@ -4,7 +4,7 @@ const model=(source,[sleeve,day,net,gross,stale])=>source.filter(r=>(!sleeve||r[
 if(typeof module!=='undefined')module.exports={model,base};
 if(typeof document!=='undefined'){
 const el=id=>document.getElementById(id), num=x=>x.toLocaleString('en-US'), setters=ids.map(el);
-let rows=[], last, picked=null;
+let rows=[], last, picked=null, decision='all';
 const bucketKey=r=>Math.floor(Math.abs(r[3]))+','+Math.floor(r[4]);
 const format=(i,n)=>i===0?setters[0].options[n].textContent:n+units[i], stats=r=>[r.length,r.filter(x=>x[7]!=='Clear').length,r.filter(x=>x[7]==='Clear').length];
 function chart(rows,xCap,yCap){
@@ -18,10 +18,13 @@ svg+=`<path d="M${sx(xCap)} 30V246M52 ${sy(yCap)}H462" stroke="var(--warn)" stro
 el('map').innerHTML=svg;
 }
 function evidence(){
-  const scope=picked?rows.filter(r=>bucketKey(r)===picked):rows;
+  const inTile=picked?rows.filter(r=>bucketKey(r)===picked):rows;
+  const scope=inTile.filter(r=>decision==='all'||(r[7]==='Clear')===(decision==='clear'));
+  for(const b of document.querySelectorAll('[data-evidence]'))b.setAttribute('aria-pressed',String(b.dataset.evidence===decision));
   const w=picked?.split(',').map(Number);
   el('evidence-title').textContent=picked?'Selected tile evidence':'Highest gross gaps in scope';
   el('evidence-desc').textContent=w?`${w[0]}–${w[0]+1} net bps · ${w[1]}–${w[1]+1} gross bps · ${scope.length} fund-days. Showing up to 10. CSV still exports the full scope.`:'Select an exposure-map tile to narrow this table.';
+  if(decision!=='all') el('evidence-desc').textContent+=' '+(decision==='held'?'Held':'Clear')+' evidence: '+scope.length+' fund-days. CSV remains full scope.';
   el('clear-selection').hidden=!picked;
   for(const tile of el('map').querySelectorAll('.tile')){
     const active=tile.dataset.key===picked;
@@ -52,8 +55,9 @@ last={pv,now};picked=null;chart(rows,pv[2],pv[3]);evidence();
 el('metric-scope').textContent=num(now[0]);el('metric-held').textContent=num(now[1]);el('metric-clear').textContent=num(now[2]);
 el('metric-rate').textContent=now[0]?`${Math.round(now[1]*100/now[0])}% of scope`:'No scope';
 }
+for(const b of document.querySelectorAll('[data-evidence]'))b.addEventListener('click',()=>{decision=b.dataset.evidence;evidence();});
 for(const x of setters)x.addEventListener('change',draw);
-el('reset').onclick=()=>{setters.forEach((x,i)=>x.value=base[i]);draw('Baseline reset');};
+el('reset').onclick=()=>{decision='all';setters.forEach((x,i)=>x.value=base[i]);draw('Baseline reset');};
 el('download').onclick=()=>{const b=new Blob(['session,fund,sleeve,net_bps,gross_bps,stale_marks,reference_nav_cents,decision\n'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const url=URL.createObjectURL(b);const a=document.createElement('a');a.href=url;a.download='nav-release-scope.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 draw();
 }

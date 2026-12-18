@@ -40,6 +40,6 @@ Regenerate the workbook from `sample.json` with `node build-workbook.mjs <absolu
 
 ## Dashboard redesign
 
-The exposure map pairs with a same-fund-day policy comparison. A sleeve filter changes the sample, while changed net, gross or stale-mark caps change the release policy.
+The release terminal leads with signed-versus-gross exposure, has a separate scenario rail, and lets readers show held or clear evidence without changing the scope of the CSV.
 
-[Open the updated dashboard](https://rydham-ops-dec18.vercel.app/fund-nav-tolerance-budget/) · [Design notes](docs/design-notes.md)
+[Open the redesigned dashboard](https://rydham-ops-dec18.vercel.app/fund-nav-tolerance-budget/) · [Design notes](docs/design-notes.md)

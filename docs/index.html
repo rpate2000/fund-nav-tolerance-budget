@@ -3,27 +3,25 @@
 <body>
 <div class="shell">
 <header class="top"><div class="brand"><span class="brand-mark" aria-hidden="true">⊡</span><div>Release Desk<small>FUND CONTROLS</small></div></div><span class="env"><i></i>Synthetic workspace</span></header>
-<main>
-<div class="eyebrow"><span>VALUATION OPERATIONS</span><span class="crumb">/</span> FAIR VALUE ASSURANCE</div>
-<div class="heading"><div><h1>NAV Release <em>Desk</em></h1><p>Find the fund-days where offsetting security marks hide a material valuation break.</p></div><div class="window"><b>229 – 240</b><span>SYNTHETIC SESSION WINDOW</span></div></div>
+<main id="release">
+<section class="brief"><div><div class="desk-label">FUND VALUATION / WORKBOOK</div><h1>NAV Release Desk</h1><p>See when netting masks a material gap, and decide which fund-days need review.</p></div><aside><span>SESSION WINDOW</span><strong>229–240</strong><span>Synthetic data · USD</span></aside></section>
 <section class="metrics" aria-label="Release summary">
 <div class="metric"><span class="metric-icon">≡</span><div><span class="metric-label">Fund-days in scope</span><strong id="metric-scope">–</strong></div></div>
 <div class="metric hold"><span class="metric-icon">!</span><div><span class="metric-label">Held for review</span><strong id="metric-held">–</strong></div><span class="metric-note" id="metric-rate"></span></div>
 <div class="metric clear"><span class="metric-icon">✓</span><div><span class="metric-label">Clear under policy</span><strong id="metric-clear">–</strong></div></div>
 </section>
-<p class="kicker">Quick facts · All comparisons use the same fund-days. Netting can cancel signed differences without reducing gross disagreement.</p><div class="workspace">
-<section class="panel chart-panel" aria-labelledby="chart-title"><div class="panel-head"><div><div class="eyebrow">01 / EXPOSURE MAP</div><h2 id="chart-title">Where netting hides disagreement</h2></div><span class="chip"><i></i> LIVE MODEL</span></div><p class="desc">Each tile groups fund-days by net and gross gaps. Select a tile to inspect its evidence. Dashed lines mark your caps.</p>
+<div class="workspace"><div class="analysis">
+<section class="panel chart-panel" aria-labelledby="chart-title"><div class="panel-head"><div><div class="eyebrow">01 / EXPOSURE MAP</div><h2 id="chart-title">Net vs. gross exposure</h2></div><span class="chip">BASIS POINTS</span></div><p class="desc">Each tile groups fund-days by net and gross gaps. Select a tile to inspect its evidence. Dashed lines mark your caps.</p>
 <svg id="map" viewBox="0 0 500 300" role="group" aria-label="Interactive map of net and gross NAV gaps by fund-day"></svg>
-<div class="legend"><span><i class="low"></i> Fewer fund-days</span><span><i class="high"></i> More fund-days</span><span><i class="dash"></i> Policy cap</span></div>
+<div class="mode-row" role="group" aria-label="Evidence decision"><button type="button" data-evidence="all" aria-pressed="true">All decisions</button><button type="button" data-evidence="held" aria-pressed="false">Held only</button><button type="button" data-evidence="clear" aria-pressed="false">Clear only</button></div><div class="legend"><span><i class="low"></i> Fewer fund-days</span><span><i class="high"></i> More fund-days</span><span><i class="dash"></i> Policy cap</span></div>
 </section>
-<form class="panel policy" onsubmit="return false">
+
+
+<section class="panel evidence"><div class="panel-head"><div><div class="eyebrow">03 / VALUATION EVIDENCE</div><h2 id="evidence-title">Highest gross gaps in scope</h2></div><button type="button" id="clear-selection" hidden>Clear tile</button></div><p class="desc" id="evidence-desc" aria-live="polite">Select an exposure-map tile to narrow this table.</p><div class="table"><table><thead><tr><th>Session</th><th>Fund</th><th>Net bps</th><th>Gross bps</th><th>Stale marks</th><th>Decision</th></tr></thead><tbody id="evidence"></tbody></table></div></section>
+</div><div class="rail"><form class="panel policy" onsubmit="return false">
 <div class="panel-head"><div><div class="eyebrow">02 / SCENARIO</div><h2>Release policy</h2></div><span class="chip">5 CONTROLS</span></div>
 <fieldset><legend>Scope</legend><label>Sleeve<select id="sleeve"><option value="0">All sleeves</option><option value="1">Investment-grade</option><option value="2">Credit</option><option value="3">Multi-asset</option></select></label><label>Last session<input id="day" type="number" min="229" max="240" step="1" value="240"></label></fieldset>
-<fieldset><legend>Tolerances</legend><label>Net cap <small>bps</small><input id="net" type="number" min="0" max="20" step=".5" value="2"></label><label>Gross cap <small>bps</small><input id="gross" type="number" min="0" max="30" step=".5" value="9"></label><label>Stale mark cap<input id="stale" type="number" min="0" max="20" step="1" value="2"></label></fieldset>
+<fieldset><legend>Tolerances</legend><label>Net cap (bps)<input id="net" type="number" min="0" max="20" step=".5" value="2"></label><label>Gross cap (bps)<input id="gross" type="number" min="0" max="30" step=".5" value="9"></label><label>Stale mark cap<input id="stale" type="number" min="0" max="20" step="1" value="2"></label></fieldset>
 <div class="actions"><button type="button" id="reset">Reset baseline</button><button type="button" id="download" class="primary">↓ Scoped CSV</button></div>
-</form>
-</div>
-<aside class="panel change" aria-live="polite"><span class="metric-icon" aria-hidden="true">↳</span><div><h2>What changed?</h2><p id="change"></p><p id="counts"></p><p id="baseline-comparison"></p></div></aside>
-<section class="panel evidence"><div class="panel-head"><div><div class="eyebrow">03 / VALUATION EVIDENCE</div><h2 id="evidence-title">Highest gross gaps in scope</h2></div><button type="button" id="clear-selection" hidden>Clear tile</button></div><p class="desc" id="evidence-desc" aria-live="polite">Select an exposure-map tile to narrow this table.</p><div class="table"><table><thead><tr><th>Session</th><th>Fund</th><th>Net bps</th><th>Gross bps</th><th>Stale marks</th><th>Decision</th></tr></thead><tbody id="evidence"></tbody></table></div></section>
-<footer>Reference NAV is securities-only, in USD cents. Gaps are in basis points relative to reference NAV. Synthetic data; not a valuation or a release authorization.</footer>
+</form><aside class="panel change" aria-live="polite"><span class="metric-icon" aria-hidden="true">↳</span><div><h2>What changed?</h2><p id="change"></p><p id="counts"></p><p id="baseline-comparison"></p></div></aside><aside class="panel quick"><h2>Quick facts</h2><dl><dt>Net gap</dt><dd>Signed mark differences can cancel out.</dd><dt>Gross gap</dt><dd>Absolute differences reveal disagreement before netting.</dd><dt>Comparison</dt><dd>Baseline and current policy use the same fund-days.</dd></dl></aside></div></div><footer>Reference NAV is securities-only, in USD cents. Gaps are in basis points relative to reference NAV. Synthetic data; not a valuation or a release authorization.</footer>
 </main></div><script src="sample.js"></script><script src="demo.js"></script></body></html>

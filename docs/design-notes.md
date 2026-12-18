@@ -1,7 +1,7 @@
 # Dashboard design notes
 
-This project-specific redesign uses the Square design direction from the [GetDesign catalog](https://getdesign.md/) as a reference. Vendor specification text is not redistributed here. Production styles are implemented in the dashboard CSS.
+Design direction: **Square**, using the verified [GetDesign catalog](https://getdesign.md/) reference and project-specific adaptations. Vendor specification text is not redistributed in this repository.
 
-The exposure map pairs with a same-fund-day policy comparison. A sleeve filter changes the sample, while changed net, gross or stale-mark caps change the release policy.
+The release terminal leads with signed-versus-gross exposure, has a separate scenario rail, and lets readers show held or clear evidence without changing the scope of the CSV.
 
-The original analysis and synthetic data remain the source of truth. No added animation framework or runtime dependency is needed for this release.
+Research assumptions, source model and synthetic inputs are unchanged.
